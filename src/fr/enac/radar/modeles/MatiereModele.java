@@ -1,4 +1,4 @@
-package fr.enac.radar.vues;
+package fr.enac.radar.modeles;
 
  import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;

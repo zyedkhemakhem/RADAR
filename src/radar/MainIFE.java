@@ -1,7 +1,7 @@
 package radar; 
 
 import fr.enac.radar.vues.EcranIFEVue;
-import fr.enac.radar.vues.MatiereModele;
+import fr.enac.radar.modeles.MatiereModele;
 
 
 import javafx.application.Application;

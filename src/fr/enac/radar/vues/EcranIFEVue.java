@@ -1,5 +1,6 @@
 package fr.enac.radar.vues;
 
+import fr.enac.radar.modeles.MatiereModele;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;

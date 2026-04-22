@@ -26,3 +26,6 @@ public class MatiereModele {
         progressionVol.set(nouvelleValeur);
     }
 }
+
+
+//test

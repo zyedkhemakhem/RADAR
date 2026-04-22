@@ -17,12 +17,17 @@ public class MatiereModele {
 
     // Getters spécifiques pour JavaFX
     public StringProperty nomEscaleProperty() { return nomEscale; }
-    public DoubleProperty progressionVolProperty() { return progressionVol; }
-
-    // Méthode métier pour simuler l'avancée de l'élève
-    public void deposerBagageDevoir(double avancement) {
+    public DoubleProperty progressionVolProperty() { return progressionVol; 
+    
+    }
+    
+// Méthode métier pour simuler l'avancée de l'élève
+ public void deposerBagageDevoir(double avancement) {
         double nouvelleValeur = progressionVol.get() + avancement;
         if(nouvelleValeur > 1.0) nouvelleValeur = 1.0;
         progressionVol.set(nouvelleValeur);
     }
+    
 }
+//rjfgçiuofdonho^qiedznp
+//ethsjqjgàçrqe^hj

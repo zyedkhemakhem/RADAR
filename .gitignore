@@ -5,3 +5,17 @@ build.xml
 nbuild.xml
 manifest.mf
 .DS_Store
+=======
+build/
+
+dist/
+
+nbproject/
+
+build.xml
+nbbuild.xml
+
+manisfest.mf
+
+.DS_Store
+

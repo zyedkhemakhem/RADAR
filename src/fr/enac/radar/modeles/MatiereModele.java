@@ -27,7 +27,12 @@ public class MatiereModele {
         if(nouvelleValeur > 1.0) nouvelleValeur = 1.0;
         progressionVol.set(nouvelleValeur);
     }
+
     
 }
-//rjfgçiuofdonho^qiedznp
-//ethsjqjgàçrqe^hj
+
+
+
+
+//test
+

@@ -16,12 +16,10 @@ public class tarmacModel {
     
     private final StringProperty nomFiliere = new SimpleStringProperty();
 
-    // Constructeur
     public tarmacModel(String nom) {
         this.nomFiliere.set(nom);
     }
 
-    // Getters pour JavaFX
     public StringProperty nomFiliereProperty() { 
         return nomFiliere; 
     }

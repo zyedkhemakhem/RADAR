@@ -99,7 +99,6 @@ public class tarmacVue extends AnchorPane {
         AnchorPane.setBottomAnchor(titreFiliere, 20.0);
         AnchorPane.setLeftAnchor(titreFiliere, 20.0);
 
-        // 4. CRÉATION DES ZONES CLIQUABLES
         HBox zoneAvions = new HBox();
         zoneAvions.setAlignment(Pos.CENTER);
         
@@ -111,15 +110,12 @@ public class tarmacVue extends AnchorPane {
         for (int i = 1; i <= 6; i++) {
             Button btnAvion = new Button();
             
-            // 1. Création du Tooltip
-            int numeroSemestre = i + 4; // Si i=1 -> S5, si i=2 -> S6, etc.
+            int numeroSemestre = i + 4;
             Tooltip bulleInfo = new Tooltip("Semestre " + numeroSemestre);
             
-            // On réduit le délai d'affichage à 200 millisecondes pour un effet instantané
             bulleInfo.setShowDelay(javafx.util.Duration.millis(10)); 
             btnAvion.setTooltip(bulleInfo);
             
-            // 2. CORRECTION CRITIQUE : On réduit la largeur du bouton (130 au lieu de 400)
             btnAvion.setPrefSize(130, 250); 
             
             btnAvion.setStyle("-fx-background-color: transparent; -fx-cursor: hand;");
@@ -131,7 +127,6 @@ public class tarmacVue extends AnchorPane {
             zoneAvions.getChildren().add(btnAvion);
         }
 
-        // 5. ASSEMBLAGE
         this.getChildren().addAll(navBar, titreFiliere, zoneAvions);
     }
 

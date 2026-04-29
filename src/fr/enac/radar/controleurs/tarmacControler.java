@@ -36,7 +36,7 @@ public class tarmacControler {
                 int numeroSemestre = index + 5; 
                 
                 System.out.println("Action : Sélection du semestre S" + numeroSemestre);
-                System.out.println("-> Lancement de l'interface 'Avion de côté'...");
+                System.out.println("Lancement de l'interface 'Avion de côté'");
                 
                 if (modele != null) {
                     System.out.println("Filière concernée : " + modele.getNomFiliere());

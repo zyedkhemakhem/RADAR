@@ -1,13 +1,13 @@
-package radar.controller;
+package fr.enac.radar.controleurs;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
-import radar.model.FranceMapModel;
-import radar.model.Region;
-import radar.view.FranceMapPanel;
+import fr.enac.radar.modeles.FranceMapModel;
+import fr.enac.radar.modeles.Region;
+import fr.enac.radar.vues.FranceMapPanel;
 
 /**
  * Contrôleur MVC pour la carte de France.

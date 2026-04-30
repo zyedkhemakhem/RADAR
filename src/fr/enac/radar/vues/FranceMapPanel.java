@@ -1,9 +1,9 @@
-package radar.view;
-
+package fr.enac.radar.vues;
 import java.awt.*;
 import javax.swing.*;
-import radar.model.FranceMapModel;
-import radar.model.Region;
+import java.awt.geom.Path2D;
+import fr.enac.radar.modeles.FranceMapModel;
+import fr.enac.radar.modeles.Region;
 
 /**
  * Vue principale : panneau de la carte de France avec les 5 régions ENAC.
@@ -50,6 +50,7 @@ public class FranceMapPanel extends JPanel {
         });
         glowTimer.start();
     }
+
 
     @Override
     protected void paintComponent(Graphics g) {

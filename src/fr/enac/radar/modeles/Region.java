@@ -1,19 +1,38 @@
-package radar.model;
+package fr.enac.radar.modeles;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Polygon;
-
+import java.awt.RadialGradientPaint;
+import java.awt.Rectangle;
+import java.awt.RenderingHints;
+import java.awt.geom.Path2D;
+import java.awt.geom.Point2D;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import javax.imageio.ImageIO;
+import javax.swing.JPanel;
+import javax.swing.Timer;
 /**
  * Modèle représentant une région de France avec sa promotion ENAC associée.
  */
 public class Region {
 
     public enum PromoName {
-        GSEA("PROMO GSEA", "Grand Est"),
-        MCTA("PROMO MCTA", "Provence-Alpes-Côte d'Azur"),
-        IENAC("PROMO IENAC", "Occitanie"),
-        IESSA("PROMO IESSA", "Île-de-France"),
-        EPL("PROMO EPL", "Rhône-Alpes");
+        GSEA("PROMO GSEA","Gestionnaire de la Sécurité Aérienne"),
+        MCTA("PROMO MCTA","Manager du Contrôle du Trafic Aérien"),
+        IENAC("PROMO IENAC","Ingénieur ENAC"),
+        IESSA("PROMO IESSA", "Ingénieur Électronicien des Systèmes de la Sécurité Aérienne"),
+        EPL("PROMO EPL", "Élève Pilote de Ligne");
 
         private final String label;
         private final String region;
@@ -26,6 +45,8 @@ public class Region {
         public String getLabel() { return label; }
         public String getRegion() { return region; }
     }
+    
+    
 
     private final PromoName promo;
     private final String airportName;

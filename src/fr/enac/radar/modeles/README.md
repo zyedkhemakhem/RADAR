@@ -29,15 +29,7 @@ src/
 - **Style** : mi-dessin (hachures, polygones) mi-radar (grille, cercles concentriques)
 - **Barre de statut** en bas : affiche l'aéroport cible de la région survolée/sélectionnée
 
-### Aéroports associés
 
-| Promotion  | Région                    | Aéroport              | IATA |
-|------------|---------------------------|-----------------------|------|
-| PROMO IESSA | Île-de-France            | Paris Charles de Gaulle | CDG |
-| PROMO GSEA  | Grand Est                | Bâle-Mulhouse         | BSL  |
-| PROMO IENAC | Occitanie                | Toulouse-Blagnac      | TLS  |
-| PROMO EPL   | Rhône-Alpes              | Lyon Saint-Exupéry    | LYS  |
-| PROMO MCTA  | Provence-Alpes-Côte d'Azur | Nice Côte d'Azur   | NCE  |
 
 ---
 

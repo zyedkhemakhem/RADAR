@@ -1,9 +1,9 @@
-package radar.view;
-
+package fr.enac.radar.vues;
 import java.awt.*;
 import javax.swing.*;
-import radar.controller.FranceMapController;
-import radar.model.FranceMapModel;
+import fr.enac.radar.controleurs.FranceMapController;
+import fr.enac.radar.modeles.FranceMapModel;
+import fr.enac.radar.vues.FranceMapPanel;
 
 /**
  * Point d'entrée de l'application RADAR.

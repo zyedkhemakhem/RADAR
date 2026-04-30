@@ -1,6 +1,6 @@
-package radar.view;
+package fr.enac.radar.vues;
 
-import radar.model.Region;
+import fr.enac.radar.modeles.Region;
 
 import javax.swing.*;
 import java.awt.*;

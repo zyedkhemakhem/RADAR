@@ -1,14 +1,11 @@
-package radar.model;
+package fr.enac.radar.modeles;
 
 import java.awt.Color;
 import java.awt.Polygon;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Modèle de la carte de France avec les 5 régions ENAC.
- * Contient les données des régions et leurs formes géographiques approximatives.
- */
+
 public class FranceMapModel {
 
     private final List<Region> regions = new ArrayList<>();
@@ -18,83 +15,59 @@ public class FranceMapModel {
     }
 
     private void initRegions() {
-        // IESSA - Île-de-France (centre-nord, rouge/orange)
+        // iessa idf 
         Region iessa = new Region(
             Region.PromoName.IESSA,
-            "Paris Charles de Gaulle",
-            "CDG",
-            new Color(0xE05A2B),
-            new Color(0xFF7A4A)
+            "Aéroport IESSA",
+            "",
+            new Color(0xFF003366),
+            new Color(0xFF003366)
         );
         regions.add(iessa);
 
-        // GSEA - Grand Est (nord-est, vert)
+        // gsea
         Region gsea = new Region(
             Region.PromoName.GSEA,
-            "Bâle-Mulhouse",
-            "BSL",
-            new Color(0x4A9C59),
-            new Color(0x6AC47A)
+            "Aéroport GSEA",
+            "",
+            new Color(0xFF0055AA),
+            new Color(0xFF0055AA)
         );
         regions.add(gsea);
 
-        // IENAC - Occitanie (sud-ouest, bleu ciel)
+        // ienac
         Region ienac = new Region(
             Region.PromoName.IENAC,
-            "Toulouse-Blagnac",
-            "TLS",
-            new Color(0x2E9BB5),
-            new Color(0x4EC1D9)
+            "Aéroport IENAC",
+            "",
+            new Color(0xFF0099CC),
+            new Color(0xFF0099CC)
         );
         regions.add(ienac);
 
-        // EPL - Rhône-Alpes (centre-est, jaune/or)
+        // epl
         Region epl = new Region(
             Region.PromoName.EPL,
-            "Lyon Saint-Exupéry",
-            "LYS",
-            new Color(0xD4A820),
-            new Color(0xF0CC40)
+            "Aéroport EPL",
+            "",
+            new Color(0xFF0077FF),
+            new Color(0xFF0077FF)
         );
         regions.add(epl);
 
-        // MCTA - Provence-Alpes-Côte d'Azur (sud-est, magenta)
+        // mcta
         Region mcta = new Region(
             Region.PromoName.MCTA,
-            "Nice Côte d'Azur",
-            "NCE",
-            new Color(0xC4359A),
-            new Color(0xE455BA)
+            "Aéroport MCTA",
+            "",
+            new Color(0xFF00BFFF),
+            new Color(0xFF00BFFF)
         );
         regions.add(mcta);
     }
 
-    /**
-     * Construit les polygones des 5 régions en partageant exactement les mêmes
-     * points de frontière — garantit un assemblage parfait sans trous ni chevauchements.
-     *
-     * Principe : on définit d'abord tous les "nœuds" de la carte (points clés),
-     * puis chaque région est construite en enchaînant ces nœuds partagés.
-     *
-     * Système de coordonnées : ratios [0..1] par rapport à la zone utile de la carte.
-     * Axe X : 0 = bord gauche, 1 = bord droit.
-     * Axe Y : 0 = bord haut,   1 = bord bas.
-     *
-     * Vue d'ensemble des nœuds :
-     *
-     *   A──────────────────B─────────────────C
-     *   │                  │                  │
-     *   │    IESSA          F────────G         │
-     *   │  (nord+ouest)    │         │  GSEA  │
-     *   D──────E           │         H────────I
-     *          │     J─────K         │
-     *          │    /       \        │  EPL   │
-     *   IENAC  │   /         L───────M        │
-     *          │  /                   \       │
-     *          N──────────────O────────P──────Q
-     *          │    IENAC             │ MCTA  │
-     *          R──────────────────────S───────T
-     */
+    
+
     public void buildShapes(int width, int height) {
         // Marges de la zone de carte
         double ox = width  * 0.04;
@@ -102,9 +75,6 @@ public class FranceMapModel {
         double uw = width  * 0.92;
         double uh = height * 0.90;
 
-        // ── Définition des nœuds partagés ─────────────────────────────────
-        // Chaque nœud est un point [x, y] en ratios [0..1] dans la zone utile.
-        // Les régions voisines utilisent EXACTEMENT les mêmes nœuds pour leurs frontières.
 
         // Bords extérieurs (contour France simplifié)
         int[] A  = p(0.00, 0.00, ox, oy, uw, uh); // Coin NW
@@ -161,7 +131,7 @@ public class FranceMapModel {
         int[] J3 = p(0.50, 0.76, ox, oy, uw, uh);
         // G3 = point triple EPL-MCTA-IENAC (déjà défini)
 
-        // ── Construction des polygones ─────────────────────────────────────
+        // ── construction des polygones ─────────────────────────────────────
         // Chaque région = liste ordonnée de nœuds partagés, formant un polygone fermé.
 
         // ── IESSA : nord + ouest de la France ─────────────────────────────
@@ -176,31 +146,28 @@ public class FranceMapModel {
             B, C, I, F4, F3, F2, F1, E2, E1, B2, B1, B
         ));
 
-        // ── EPL : centre-est / Rhône-Alpes ────────────────────────────────
-        // Contour : E2 → F1..F4 → Q (est) → G1..G3 → J2 → J1 → E3 → E2
+       
         getRegion(Region.PromoName.EPL).setShape(polygon(
             E2, F1, F2, F3, F4, I, Q, G1, G2, G3, J3, J2, J1, E3, E2
         ));
 
-        // ── MCTA : sud-est / PACA ──────────────────────────────────────────
-        // Contour : G3 → G2 → G1 → Q → T → S → G4 → G3
+        
         getRegion(Region.PromoName.MCTA).setShape(polygon(
             G3, G2, G1, Q, T, S, G4, G3
         ));
 
-        // ── IENAC : sud-ouest / Occitanie ─────────────────────────────────
-        // Contour : H1 → D2 → D3 → D4 → R → S1 → S2 → S3 → S → G4 → G3 → J3 → J2 → J1 → E3 → H4 → H3 → H2 → H1
+       
         getRegion(Region.PromoName.IENAC).setShape(polygon(
             H1, D2, D3, D4, R, S1, S2, S3, S, G4, G3, J3, J2, J1, E3, H4, H3, H2, H1
         ));
     }
 
-    /** Crée un point pixel à partir d'un ratio dans la zone utile. */
+    
     private int[] p(double rx, double ry, double ox, double oy, double uw, double uh) {
         return new int[]{ (int)(ox + rx * uw), (int)(oy + ry * uh) };
     }
 
-    /** Construit un Polygon à partir d'une liste de points [x,y]. */
+    
     private Polygon polygon(int[]... pts) {
         int[] xs = new int[pts.length];
         int[] ys = new int[pts.length];
@@ -221,7 +188,7 @@ public class FranceMapModel {
     }
 
     public Region getRegionAt(int x, int y) {
-        // On teste dans l'ordre inverse pour que les régions au premier plan aient la priorité
+        
         for (int i = regions.size() - 1; i >= 0; i--) {
             Region r = regions.get(i);
             if (r.contains(x, y)) return r;

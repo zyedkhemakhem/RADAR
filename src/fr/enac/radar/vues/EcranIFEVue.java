@@ -68,26 +68,21 @@ public class EcranIFEVue extends BorderPane {
         panneauGauche.setStyle("-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7; -fx-border-width: 0 1 0 0;");
         this.setLeft(panneauGauche);
 
-        // --- Zone d'affichage au centre ---
         zoneCentrale = new StackPane();
         zoneCentrale.setPadding(new Insets(20));
         zoneCentrale.setStyle("-fx-background-color: white;");
         this.setCenter(zoneCentrale);
 
-        // Instanciation du bouton pour le controleur
         btnRendreDevoir = new Button("✅ Enregistrer le bagage (+10%)");
         btnRendreDevoir.getStyleClass().add("ife-button");
 
-        // Gestion des evenements du menu
         btnVideo.setOnAction(e -> changerVueCentrale("video"));
         btnDevoir.setOnAction(e -> changerVueCentrale("devoir"));
         btnPlan.setOnAction(e -> changerVueCentrale("plan"));
         
-        // Affichage par defaut au demarrage
         changerVueCentrale("devoir"); 
     }
 
-    // Mise a jour de la vue centrale selon le menu selectionne
     private void changerVueCentrale(String typeMenu) {
         zoneCentrale.getChildren().clear();
         VBox contenu = new VBox(20);

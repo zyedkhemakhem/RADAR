@@ -1,0 +1,14 @@
+[
+  {
+    "nom": "Informatique fondamentale aaaaaaaaaaaaaaaaaaaaaaaaa",
+    "statut": "Actif",
+    "ects": 4,
+    "sous_matieres": ["IP4002 - Théorie des langages", "IP4004 - Compilation"]
+  },
+  {
+    "nom": "Avionique",
+    "statut": "Actif",
+    "ects": 4,
+    "sous_matieres": ["RS4002 - Réseaux aéronautiques", "AV4008 - Systèmes de conduite"]
+  }
+]

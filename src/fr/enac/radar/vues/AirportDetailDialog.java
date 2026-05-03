@@ -1,4 +1,4 @@
-package fr.enac.radar.vues;
+/* package fr.enac.radar.vues;
 
 import fr.enac.radar.modeles.Region;
 
@@ -11,7 +11,7 @@ import java.awt.geom.*;
  * Fenêtre modale affichant les détails de l'aéroport sélectionné.
  * Style tableau d'affichage d'aéroport (FIDS - Flight Information Display System).
  */
-public class AirportDetailDialog extends JDialog {
+/*public class AirportDetailDialog extends JDialog {
 
     private static final Color BG       = new Color(0x0A0E1A);
     private static final Color AMBER    = new Color(0xFFB800);
@@ -181,7 +181,10 @@ public class AirportDetailDialog extends JDialog {
                 {apt + "303", "Physique [BSL]",         "11:00", "ON TIME"},
                 {apt + "404", "Anglais [NCE]",          "14:15", "DELAYED"},
                 {apt + "505", "Projet interne [" + apt + "]", "16:00", "ON TIME"},
+                
             };
         }
     }
 }
+*/
+
